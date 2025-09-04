@@ -9,6 +9,7 @@ description = "Quantum Federated Learning with PennyLane and Flower"
 license = "Apache-2.0"
 dependencies = [
     "flwr[simulation]>=1.5.0,<2.0",
+    "flwr-datasets[huggingface]>=0.2",
     "torch>=1.12.0",
     "torchvision>=0.13.0",
     "pennylane>=0.28.0,<0.30.0",
