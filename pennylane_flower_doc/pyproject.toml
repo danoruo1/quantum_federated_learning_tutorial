@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pennylane-flower-tutorial"
+version = "1.0.0"
+description = "Quantum Federated Learning with PennyLane and Flower"
+license = "Apache-2.0"
+dependencies = [
+    "flwr[simulation]>=1.5.0,<2.0",
+    "torch>=1.12.0",
+    "torchvision>=0.13.0",
+    "pennylane>=0.28.0,<0.30.0",
+    "numpy>=1.21.0,<1.25.0",
+    "scikit-learn>=1.0.0",
+    "matplotlib>=3.5.0",
+    "seaborn>=0.11.0",
+    "pandas>=1.3.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.60.0",
+]
+
+[project.urls]
+Homepage = "https://flower.ai"
+Repository = "https://github.com/adap/flower"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pennylane_example"]
+
+[tool.flwr.app]
+publisher = "pennylane-flower-tutorial"
+
+[tool.flwr.app.components]
+serverapp = "pennylane_example.server_app:app"
+clientapp = "pennylane_example.client_app:app"
+
+[tool.flwr.app.config]
+num-server-rounds = 10
+batch-size = 32
+local-epochs = 2
+learning-rate = 0.001
+fraction-fit = 1.0
+fraction-evaluate = 1.0
+min-available-clients = 2
+
+[tool.flwr.federations]
+default = "local-simulation"
+
+[tool.flwr.federations.local-simulation]
+options.num-supernodes = 4
+options.backend.client-resources.num-cpus = 2
+options.backend.client-resources.num-gpus = 0.0
+
+[tool.flwr.federations.local-simulation-gpu]
+options.num-supernodes = 2
+options.backend.client-resources.num-cpus = 4
+options.backend.client-resources.num-gpus = 1.0
